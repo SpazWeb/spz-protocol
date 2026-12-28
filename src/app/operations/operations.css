@@ -1,0 +1,43 @@
+.game-brief { padding-block: clamp(68px, 6vw, 120px); }
+.game-brief + .game-brief { border-top: 1px solid var(--stroke); }
+.game-brief:nth-child(even) .brief-copy { order: -1; }
+.game-brief .photo { aspect-ratio: 1.22; }
+.game-brief .photo img { object-position: 57% 36%; }
+.game-brief:nth-child(3) .photo img { object-position: 72% center; }
+.game-brief .scope { color: var(--text); }
+.game-brief:nth-child(2) .photo img { object-position: 63% center; }
+.compatibility { margin-block: 25px 30px; padding-top: 22px; border-top: 1px solid var(--stroke); }
+.compatibility h3 { display: flex; align-items: center; gap: 13px; font-size: clamp(18px, 1.43vw, 24px); text-transform: none; }
+.compatibility svg { width: 23px; color: var(--violet); }
+.compatibility p { color: var(--secondary); margin-top: 12px; font-size: .92rem; line-height: 1.6; }
+.game-brief .button-solid { min-height: 50px; font-size: 16px; padding-inline: 24px; }
+.genres .heading-row h2 { max-width: 16ch; }
+.genres ul { display: grid; grid-template-columns: repeat(7, 1fr); border-block: 1px solid var(--stroke); background: #10101d; }
+.genres li { position: relative; text-align: center; padding: 31px 8px; font: 700 clamp(16px, 1.18vw, 21px)/1.15 var(--technical); text-transform: uppercase; letter-spacing: .02em; }
+.genres li + li { border-left: 1px solid var(--stroke); }
+.genres svg { margin: 0 auto 17px; width: 31px; height: 31px; color: var(--violet); stroke-width: 1.6; }
+.genres li:nth-child(even) svg { color: var(--signal); }
+.platforms .photo { aspect-ratio: 1.54; }
+.platforms .photo img { object-position: 96% center; }
+@media (max-width: 1050px) {
+  .genres ul { display: flex; flex-wrap: wrap; justify-content: center; background: none; border: none; gap: 2px; }
+  .genres :is(li,li + li) { flex: 1 1 22%; border: none; background-color: #151521; }
+  .game-brief .photo { aspect-ratio: 1; }
+}
+@media (max-width: 900px) {
+  .game-brief .photo { aspect-ratio: 1.8; }
+  .game-brief:nth-child(even) .brief-copy { order: 0; }
+  .genres .heading-row { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .genres .heading-row > p { max-width: 58ch; }
+}
+@media (max-width: 767px) {
+  .game-brief { padding-block: 46px; }
+  .game-brief .photo { aspect-ratio: 1.48; }
+  .genres :is(li,li + li) { padding: 20px 6px; flex-basis: 27%; }
+  .genres svg { width: 25px; height: 25px; margin-bottom: 12px; }
+  .genres li:last-child { display: flex; gap: 12px; align-items: center; justify-content: center; }
+  .genres li:last-child svg { margin: 0; }
+}
+@media (max-width: 390px) {
+  .genres :is(li,li + li) { flex-basis: 46%; }
+}

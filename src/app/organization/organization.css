@@ -1,0 +1,46 @@
+.directive { display: grid; align-items: start; grid-template-columns: .85fr 1.45fr; gap: 6vw; }
+.directive .prose p:first-child { font-size: clamp(21px, 1.75vw, 32px); color: var(--text); font-weight: 500; line-height: 1.48; letter-spacing: -.02em; }
+.directive .prose p:last-child { margin-top: 1.35em; color: var(--text); font: 700 clamp(21px, 1.55vw, 26px)/1.35 var(--technical); text-transform: uppercase; }
+.directive .prose strong { color: var(--violet); font-weight: 700; }
+.org-code ol { margin-top: 32px; }
+.org-code li { display: grid; grid-template-columns: 35px 1fr; gap: 12px; padding-block: 19px; border-top: 1px solid var(--stroke); }
+.org-code li:last-child { padding-bottom: 0; }
+.org-code .index { margin-top: .32em; }
+.org-code h3, .org-chart h3 { font-size: clamp(20px, 1.46vw, 25px); }
+.org-code li p, .org-chart p { color: var(--secondary); font-size: clamp(14px, 1.03vw, 17px); line-height: 1.55; margin-top: 6px; }
+.org-code .photo { aspect-ratio: auto; align-self: stretch; max-height: none; }
+.org-code .photo img { object-position: 58% 55%; }
+.who-we-are .photo { aspect-ratio: 1.32; }
+
+/* Responsibility diagram, rather than an occupied roster */
+.leadership { position: relative; text-align: center; }
+.leadership .label { justify-content: center; }
+.org-chart { --connector: #634894; margin-top: 50px; display: grid; grid-template-columns: repeat(3,1fr); grid-template-rows: auto 66px auto; column-gap: 24px; justify-items: center; }
+.org-chart article { width: 100%; position: relative; padding: 36px 25px; border: 1px solid #9880ca49; background: linear-gradient(135deg, #1b1a2b, #10101c); }
+.org-chart svg { margin: 0 auto 22px; width: 30px; height: 30px; color: var(--violet); stroke-width: 1.6; }
+.org-chart p { max-width: 38ch; margin-inline: auto; margin-top: 12px; text-wrap: pretty; }
+.org-chart article::before { position: absolute; content: ""; width: 1px; height: 34px; bottom: 100%; left: 50%; background: var(--connector); }
+.org-chart article:first-child { grid-column: 1/-1; grid-row: 1; width: min(100%, 520px); border-color: var(--connector); }
+.org-chart article:first-child::before { bottom: auto; top: 100%; }
+.org-chart::before { content: ""; grid-column: 1/-1; grid-row: 2; align-self: center; width: calc(66.6667% + 16px); height: 1px; background: var(--connector); }
+.org-chart article:first-child svg { color: var(--signal); }
+.participation { display: grid; grid-template-columns: 1fr .8fr; align-items: center; gap: 7vw; }
+.exceptions h3 { color: var(--violet); margin-bottom: 20px; }
+.exceptions li { display: flex; gap: 14px; align-items: baseline; line-height: 1.6; font-size: 16px; color: var(--copy); padding-block: 13px; border-top: 1px solid var(--stroke); }
+.exceptions li::before { content: ""; width: 10px; flex: none; height: 2px; background-color: var(--violet); transform: translateY(-4px); }
+@media (max-width: 900px) {
+  .directive, .participation { grid-template-columns: 1fr; gap: 28px; }
+  .split.org-code .photo { order: 0; aspect-ratio: 1.65; }
+  .org-chart article { padding: 27px 16px; }
+}
+@media (max-width: 767px) {
+  .org-code li { grid-template-columns: 21px 1fr; }
+  .org-code .index { margin-top: 2px; }
+  .org-chart { margin-top: 30px; display: flex; flex-direction: column; gap: 0; text-align: left; }
+  .org-chart article, .org-chart article:first-child { width: 100%; padding: 23px 16px 23px 56px; }
+  .org-chart article + article { border-width: 0 0 1px; background: none; }
+  .org-chart article::before, .org-chart::before { display: none; }
+  .org-chart svg { position: absolute; width: 24px; height: 24px; left: 16px; top: 22px; }
+  .org-chart p { margin: 9px 0 0; max-width: none; }
+  .exceptions li { font-size: 15px; }
+}
