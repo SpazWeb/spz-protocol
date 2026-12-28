@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { db } from "@/db";
+import { getDb } from "@/db";
 import { traffic } from "@/db/schema";
 import { inviteLocations, navigation } from "@/lib/protocol";
 
@@ -15,7 +15,7 @@ export async function POST(request: Request) {
   if (extra !== undefined || !navigation.some(({ href }) => href === page) || !metrics.has(metric)) {
     return new Response(null, { status: 400 });
   }
-  await db.insert(traffic).values({ page, metric }).onConflictDoUpdate({
+  await getDb().insert(traffic).values({ page, metric }).onConflictDoUpdate({
     target: [traffic.day, traffic.page, traffic.metric],
     set: { total: sql`${traffic.total} + 1` },
   });
